@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://conogkqwjpjvs"]
+
+[ext_resource type="Script" uid="uid://b0y135l3olvv4" path="res://scripts/asteroid.gd" id="1_s0ge7"]
+[ext_resource type="Texture2D" uid="uid://bdtixlosjn5u4" path="res://res/entities/asteroid_1.png" id="1_xwv53"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s0ge7"]
+radius = 8.75357
+
+[node name="Asteroid" type="Area2D" groups=["Destroy"]]
+scale = Vector2(4, 4)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_s0ge7")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_xwv53")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_s0ge7")

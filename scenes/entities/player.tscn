@@ -1,0 +1,52 @@
+[gd_scene load_steps=9 format=3 uid="uid://lflo3djgrm23"]
+
+[ext_resource type="Script" uid="uid://8p34cwkutmf3" path="res://scripts/player.gd" id="1_08t41"]
+[ext_resource type="Texture2D" uid="uid://bklg3pht3d7mg" path="res://res/entities/player/player_up.png" id="2_1ie0h"]
+[ext_resource type="PackedScene" uid="uid://b5y1ap0ylwwx2" path="res://scenes/entities/Bullet.tscn" id="2_42nxq"]
+[ext_resource type="AudioStream" uid="uid://lpbuuvg8odvh" path="res://res/audio/shoot.mp3" id="3_d4qa6"]
+[ext_resource type="Texture2D" uid="uid://p4c2oadyholp" path="res://res/entities/player/flame.png" id="4_42nxq"]
+[ext_resource type="AudioStream" uid="uid://bxjmwuc3agfjh" path="res://res/audio/rocket_thruster.mp3" id="5_5u6hq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_42nxq"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1ie0h"]
+
+[node name="Player" type="CharacterBody2D"]
+scale = Vector2(6, 6)
+collision_mask = 4
+motion_mode = 1
+script = ExtResource("1_08t41")
+engine_sound = ExtResource("5_5u6hq")
+shoot_sound = ExtResource("3_d4qa6")
+bullet = ExtResource("2_42nxq")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_1ie0h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_42nxq")
+
+[node name="left" type="Marker2D" parent="."]
+position = Vector2(-4.5, -5)
+
+[node name="right" type="Marker2D" parent="."]
+position = Vector2(4.5, -5)
+
+[node name="box" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="box"]
+shape = SubResource("CircleShape2D_1ie0h")
+
+[node name="flame_back" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, 16)
+texture = ExtResource("4_42nxq")
+
+[node name="audio" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_5u6hq")
+
+[connection signal="area_entered" from="box" to="." method="_on_box_area_entered"]

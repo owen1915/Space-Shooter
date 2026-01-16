@@ -1,0 +1,62 @@
+[gd_scene load_steps=8 format=3 uid="uid://dpa1rfwvw4v7w"]
+
+[ext_resource type="PackedScene" uid="uid://lflo3djgrm23" path="res://scenes/entities/player.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://dibvcrgx5oaxd" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://conogkqwjpjvs" path="res://scenes/entities/asteroid.tscn" id="2_0wfyh"]
+[ext_resource type="Texture2D" uid="uid://cbu7nxepyu2qo" path="res://res/entities/background.png" id="4_jyhfs"]
+[ext_resource type="Script" uid="uid://cc6y0fg863yke" path="res://scripts/start_round.gd" id="5_tbgi4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jyhfs"]
+radius = 11.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyhfs"]
+size = Vector2(1280, 100)
+
+[node name="Main" type="Node2D" groups=["main_window"]]
+script = ExtResource("1_sugp2")
+asteroid = ExtResource("2_0wfyh")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 720)
+scale = Vector2(10, 10)
+texture = ExtResource("4_jyhfs")
+
+[node name="cam" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+position_smoothing_enabled = true
+position_smoothing_speed = 1.0
+rotation_smoothing_enabled = true
+
+[node name="Player" parent="." instance=ExtResource("1_o5qli")]
+position = Vector2(639, 438)
+
+[node name="shooting" type="Marker2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="shop" type="Marker2D" parent="."]
+position = Vector2(640, 1400)
+
+[node name="player_1" type="Marker2D" parent="."]
+position = Vector2(640, 648)
+
+[node name="player_2" type="Marker2D" parent="."]
+position = Vector2(640, 1240)
+
+[node name="shop" type="Area2D" parent="player_2"]
+scale = Vector2(1, 1)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player_2/shop"]
+shape = SubResource("CircleShape2D_jyhfs")
+
+[node name="start_round" type="Area2D" parent="."]
+position = Vector2(16, 312)
+collision_layer = 0
+script = ExtResource("5_tbgi4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="start_round"]
+position = Vector2(624, 648)
+shape = SubResource("RectangleShape2D_jyhfs")
+
+[connection signal="body_entered" from="start_round" to="start_round" method="_on_body_entered"]
